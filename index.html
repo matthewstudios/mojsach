@@ -265,20 +265,21 @@
   </header>
 
   <!-- ČERVENÁ TUČNÁ SEKCIA: MOŽNÉ PROBLÉMY -->
-  <section class="problems-box">
-    <div class="problems-title">⚠️ Možné problémy a ich riešenie</div>
-    <ul class="problems-list">
-      <li>1. Google Drive hlási „Súbor sa nepodarilo skontrolovať na vírusy“: <span>Je to normálne pri veľkých hrách. Kliknite na modré tlačidlo „Napriek tomu stiahnuť“ (Download anyway).</span></li>
-      <li>2. Google Chrome zablokuje sťahovanie ako „Nebezpečný súbor“: <span>Stlačte Ctrl + J, kliknite na tri bodky pri súbore a zvoľte „Stiahnuť nebezpečný súbor“ → „Napriek tomu stiahnuť“.</span></li>
-      <li>3. Windows zobrazí modré okno „Systém Windows ochránil váš počítač“ (SmartScreen): <span>Kliknite na text „Ďalšie informácie“ (More info) a potom na tlačidlo „Napriek tomu spustiť“ (Run anyway).</span></li>
-      <li>4. Antivírus (ESET, Avast, Defender) zablokuje alebo zmaže 3D_Sach.exe: <span>Hra je vytvorená v Pythone (PyInstaller) bez drahého certifikátu. Pridajte priečinok s hrou do výnimiek antivírusu.</span></li>
-      <li>5. macOS odmieta otvoriť 3D_Sach.app („Neoverený vývojár“): <span>Neotvárajte ju dvojklikom! Kliknite na aplikáciu pravým tlačidlom myši → „Otvoriť“ → „Otvoriť“.</span></li>
-      <li>6. Linux nespustí hru po dvojkliku: <span>Rozbaľte ZIP, kliknite pravým tlačidlom na 3D_Sach_Linux → Vlastnosti → Povolenia → zaškrtnite „Spustiť súbor ako program“ (alebo v termináli: chmod +x 3D_Sach_Linux).</span></li>
-      <li>7. Android blokuje inštaláciu APK súboru: <span>Rozbaľte 3D_Sach_Android.zip, ťuknite na .apk a v nastaveniach povoľte „Inštalovať neznáme aplikácie“ pre váš prehliadač / správcu súborov.</span></li>
-      <li>8. iPhone / iPad neotvorí .apk súbor: <span>Pre iOS použite modré tlačidlo „iOS / Hrať online“, otvorte v Safari a dajte Zdieľať → „Pridať na plochu“.</span></li>
-      <li>9. V mobilnej / webovej verzii chýbajú zvuky alebo sa figúrky nehýbu: <span>Skontrolujte pripojenie na internet (načítava sa engine Stockfish) a ťuknite na displej pre povolenie zvuku.</span></li>
+  <details class="problems-box" style="cursor:pointer;">
+    <summary class="problems-title" style="margin-bottom:0;">⚠️ Možné problémy a ich riešenie (klikni sem)</summary>
+    <ul class="problems-list" style="margin-top:14px;">
+      <li>1. Google Drive hlási „Súbor sa nepodarilo skontrolovať na vírusy“: <span>Kliknite na „Napriek tomu stiahnuť“ (Download anyway).</span></li>
+      <li>2. Chrome zablokuje sťahovanie ako „Nebezpečný súbor“: <span>Stlačte Ctrl + J, kliknite na tri bodky pri súbore → „Stiahnuť nebezpečný súbor“.</span></li>
+      <li>3. Windows SmartScreen (modré okno): <span>Kliknite na „Ďalšie informácie“ → „Napriek tomu spustiť“.</span></li>
+      <li>4. Antivírus zablokuje 3D_Sach.exe: <span>Pridajte priečinok s hrou do výnimiek antivírusu.</span></li>
+      <li>5. macOS „Neoverený vývojár“: <span>Kliknite na 3D_Sach.app pravým tlačidlom → „Otvoriť“ → „Otvoriť“.</span></li>
+      <li>6. Linux nespustí hru: <span>Vlastnosti → Povolenia → „Spustiť ako program“ (alebo <code>chmod +x 3D_Sach_Linux</code>).</span></li>
+      <li>7. Android blokuje APK: <span>Rozbaľte ZIP, ťuknite na .apk a povoľte „Inštalovať neznáme aplikácie“.</span></li>
+      <li>8. iPhone / iPad (.apk nejde): <span>Použite tlačidlo „iOS / Hrať online“ v Safari → Zdieľať → „Pridať na plochu“.</span></li>
+      <li>9. V mobilnej verzii chýba zvuk / ťah: <span>Skontrolujte internet (sťahuje sa Stockfish) a ťuknite na obrazovku.</span></li>
     </ul>
-  </section>
+  </details>
+ 
   <!-- STIAHNUŤ HRU -->
   <h2 class="sec-title">Stiahnuť a hrať (všetky platformy)</h2>
   <div class="grid">
