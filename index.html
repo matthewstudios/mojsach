@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MojSach 3D – Šach proti Stockfishu | MatthewStudios</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #181e30 0%, #0b0e17 100%);
+    font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+    color: #e6e9f2;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+
+  /* HERO BANNER */
+  .hero {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(217, 164, 65, 0.5);
+    background: linear-gradient(135deg, #161c2e 0%, #0e121e 100%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    margin-bottom: 26px;
+    text-align: center;
+  }
+  .hero-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.42;
+  }
+  .hero-content {
+    padding: 36px 20px;
+  }
+  .hero.has-img .hero-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(11,14,23,0.45), rgba(11,14,23,0.88));
+  }
+  .hero h1 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(32px, 6vw, 54px);
+    color: #f5c25b;
+    letter-spacing: 3px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+    margin-bottom: 8px;
+  }
+  .hero p {
+    font-size: clamp(15px, 2.5vw, 19px);
+    color: #dce2f2;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ČERVENÁ SEKCIA: MOŽNÉ PROBLÉMY */
+  .problems-box {
+    background: rgba(58, 12, 18, 0.85);
+    border: 2px solid #ff3b3b;
+    border-left: 8px solid #ff2a2a;
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 32px rgba(255, 42, 42, 0.22);
+  }
+  .problems-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #ff4d4d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .problems-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .problems-list li {
+    color: #ff6b6b;
+    font-weight: 700;
+    font-size: 15px;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 77, 77, 0.25);
+  }
+  .problems-list li span {
+    color: #ffd6d6;
+    font-weight: 700;
+  }
+
+  /* NADPISY SEKCIÍ */
+  .sec-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 24px;
+    color: #f5c25b;
+    margin: 28px 0 16px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(217, 164, 65, 0.3);
+    padding-bottom: 8px;
+  }
+
+  /* KARTY PLATFORIEM */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: linear-gradient(145deg, #161b29 0%, #0f131d 100%);
+    border: 1px solid rgba(217, 164, 65, 0.45);
+    border-top: 4px solid #d9a441;
+    border-radius: 16px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    transition: transform 0.22s ease;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .os-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    background: rgba(58, 110, 165, 0.22);
+    border: 1px solid rgba(58, 110, 165, 0.5);
+    color: #8cc2ff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .os-badge svg { width: 15px; height: 15px; fill: currentColor; }
+  .card h3 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 21px;
+    color: #f5c25b;
+    margin-bottom: 8px;
+  }
+  .subtitle { color: #a3adc7; font-size: 13.5px; margin-bottom: 14px; }
+  .specs {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-bottom: 14px;
+  }
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #2e9d57 0%, #227a43 100%);
+    color: #fff;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(46, 157, 87, 0.35);
+  }
+  .btn-download.web {
+    margin-top: 8px;
+    background: linear-gradient(135deg, #3a6ea5 0%, #29517a 100%);
+    box-shadow: 0 6px 18px rgba(58, 110, 165, 0.35);
+  }
+  .btn-download svg { width: 17px; height: 17px; fill: currentColor; }
+  .note {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: #94a3b8;
+    background: rgba(0,0,0,0.3);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-left: 3px solid #d9a441;
+  }
+
+  /* GALÉRIA OBRÁZKOV */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .gallery img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid rgba(217, 164, 65, 0.4);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+    display: block;
+  }
+
+  /* OVLÁDANIE A PÄTIČKA */
+  .controls-box {
+    background: rgba(20, 25, 38, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px 18px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+  }
+  .key {
+    display: inline-block;
+    background: #23293d;
+    border: 1px solid #3f4a6b;
+    color: #fff;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  footer {
+    text-align: center;
+    color: #7d86a3;
+    font-size: 13.5px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO BANNER (automaticky zobrazí banner.png, ak ho nahráš do repozitára) -->
+  <header class="hero" id="hero-box">
+    <img src="banner.png" alt="MojSach 3D Banner" class="hero-img"
+         onload="document.getElementById('hero-box').classList.add('has-img')"
+         onerror="this.style.display='none'">
+    <div class="hero-content">
+      <h1>MOJSACH 3D</h1>
+      <p>3D šachová hra proti umelej inteligencii Stockfish (úrovne 0 – 20) s vlastnými 3D modelmi, šachovými hodinami, zvukmi a analýzou partií.</p>
+    </div>
+  </header>
+
+  <!-- ČERVENÁ TUČNÁ SEKCIA: MOŽNÉ PROBLÉMY -->
+  <section class="problems-box">
+    <div class="problems-title">⚠️ Možné problémy a ich riešenie</div>
+    <ul class="problems-list">
+      <li>1. Google Drive hlási „Súbor sa nepodarilo skontrolovať na vírusy“: <span>Je to normálne pri veľkých hrách. Kliknite na modré tlačidlo „Napriek tomu stiahnuť“ (Download anyway).</span></li>
+      <li>2. Google Chrome zablokuje sťahovanie ako „Nebezpečný súbor“: <span>Stlačte Ctrl + J, kliknite na tri bodky pri súbore a zvoľte „Stiahnuť nebezpečný súbor“ → „Napriek tomu stiahnuť“.</span></li>
+      <li>3. Windows zobrazí modré okno „Systém Windows ochránil váš počítač“ (SmartScreen): <span>Kliknite na text „Ďalšie informácie“ (More info) a potom na tlačidlo „Napriek tomu spustiť“ (Run anyway).</span></li>
+      <li>4. Antivírus (ESET, Avast, Defender) zablokuje alebo zmaže 3D_Sach.exe: <span>Hra je vytvorená v Pythone (PyInstaller) bez drahého certifikátu. Pridajte priečinok s hrou do výnimiek antivírusu.</span></li>
+      <li>5. macOS odmieta otvoriť 3D_Sach.app („Neoverený vývojár“): <span>Neotvárajte ju dvojklikom! Kliknite na aplikáciu pravým tlačidlom myši → „Otvoriť“ → „Otvoriť“.</span></li>
+      <li>6. Linux nespustí hru po dvojkliku: <span>Rozbaľte ZIP, kliknite pravým tlačidlom na 3D_Sach_Linux → Vlastnosti → Povolenia → zaškrtnite „Spustiť súbor ako program“ (alebo v termináli: chmod +x 3D_Sach_Linux).</span></li>
+      <li>7. Android blokuje inštaláciu APK súboru: <span>Rozbaľte 3D_Sach_Android.zip, ťuknite na .apk a v nastaveniach povoľte „Inštalovať neznáme aplikácie“ pre váš prehliadač / správcu súborov.</span></li>
+      <li>8. iPhone / iPad neotvorí .apk súbor: <span>Pre iOS použite modré tlačidlo „iOS / Hrať online“, otvorte v Safari a dajte Zdieľať → „Pridať na plochu“.</span></li>
+      <li>9. V mobilnej / webovej verzii chýbajú zvuky alebo sa figúrky nehýbu: <span>Skontrolujte pripojenie na internet (načítava sa engine Stockfish) a ťuknite na displej pre povolenie zvuku.</span></li>
+    </ul>
+  </section>
+  <!-- STIAHNUŤ HRU -->
+  <h2 class="sec-title">Stiahnuť a hrať (všetky platformy)</h2>
+  <div class="grid">
+
+    <!-- 1. WINDOWS -->
+    <div class="card">
+      <div>
+        <div class="os-badge">
+          <svg viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+          Windows 10 / 11
+        </div>
+        <h3>Windows</h3>
+        <p class="subtitle">Kompletná verzia pre Windows so zabudovaným Stockfishom, zvukmi, hodinami a analýzou partií.</p>
+        <div class="specs">
+          <span>Súbor: <strong>3D_Sach_Win.zip</strong></span>
+          <span>100 % Offline</span>
+        </div>
+      </div>
+      <div>
+        <a id="dl-win" href="#" target="_blank" rel="noopener" class="btn-download">
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Stiahnuť (.zip)
+        </a>
+        <div class="note">
+          <strong>Tip:</strong> Rozbaľte ZIP a spustite <strong>3D_Sach.exe</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MACOS -->
+    <div class="card">
+      <div>
+        <div class="os-badge">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.96 1.08.08 2.17-.53 2.84-1.34"/></svg>
+          Apple macOS
+        </div>
+        <h3>macOS</h3>
+        <p class="subtitle">Natívny balíček <strong>3D_Sach.app</strong> pre Apple Silicon (M1–M4) s integrovaným Stockfishom.</p>
+        <div class="specs">
+          <span>Súbor: <strong>3D_Sach_macOS.zip</strong></span>
+          <span>100 % Offline</span>
+        </div>
+      </div>
+      <div>
+        <a id="dl-mac" href="#" target="_blank" rel="noopener" class="btn-download">
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Stiahnuť (.zip)
+        </a>
+        <div class="note">
+          <strong>Tip pre Mac:</strong> Kliknite na aplikáciu <strong>pravým tlačidlom → Otvoriť</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. LINUX -->
+    <div class="card">
+      <div>
+        <div class="os-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2C9.5 2 8 4 8 6.5c0 1.4.4 2.7 1 3.8-1.8 1.5-3 3.8-3 6.2 0 1.5.5 2.8 1.3 3.8-.5.3-.8.8-.8 1.4 0 .9.8 1.6 1.8 1.6h7.4c1 0 1.8-.7 1.8-1.6 0-.6-.3-1.1-.8-1.4.8-1 1.3-2.3 1.3-3.8 0-2.4-1.2-4.7-3-6.2.6-1.1 1-2.4 1-3.8C16 4 14.5 2 12 2z"/></svg>
+          Ubuntu / Linux
+        </div>
+        <h3>Linux</h3>
+        <p class="subtitle">Spustiteľný balíček pre 64-bitové distribúcie Linuxu (Ubuntu, Debian, Fedora, Mint) so Stockfishom.</p>
+        <div class="specs">
+          <span>Súbor: <strong>3D_Sach_Linux.zip</strong></span>
+          <span>100 % Offline</span>
+        </div>
+      </div>
+      <div>
+        <a id="dl-linux" href="#" target="_blank" rel="noopener" class="btn-download">
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Stiahnuť (.zip)
+        </a>
+        <div class="note">
+          <strong>Tip pre Linux:</strong> Povoľte spustenie cez <code>chmod +x 3D_Sach_Linux</code>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. ANDROID & IOS -->
+    <div class="card">
+      <div>
+        <div class="os-badge">
+          <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+          Android &amp; iOS
+        </div>
+        <h3>Mobily</h3>
+        <p class="subtitle">Dotyková 3D verzia pre smartfóny a tablety: stiahnite si <strong>APK</strong> pre Android alebo hrajte na <strong>iOS</strong>.</p>
+        <div class="specs">
+          <span>Android: <strong>.apk (ZIP)</strong></span>
+          <span>iOS: <strong>Web / PWA</strong></span>
+        </div>
+      </div>
+      <div>
+        <a id="dl-android" href="#" target="_blank" rel="noopener" class="btn-download">
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Android (.zip)
+        </a>
+        <a id="dl-ios" href="#" target="_blank" rel="noopener" class="btn-download web">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          iOS / Hrať online
+        </a>
+        <div class="note">
+          <strong>Tip pre iPhone:</strong> V Safari zvoľte <strong>Zdieľať → Pridať na plochu</strong>.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GALÉRIA Z HRY (zobrazí screen1.png, screen2.png, screen3.png po nahratí do repozitára) -->
+  <section id="gallery-sec" style="display:none;">
+    <h2 class="sec-title">Ukážky z hry</h2>
+    <div class="gallery">
+      <img src="screen1.png" alt="Ukážka 1" onload="document.getElementById('gallery-sec').style.display='block'" onerror="this.style.display='none'">
+      <img src="screen2.png" alt="Ukážka 2" onload="document.getElementById('gallery-sec').style.display='block'" onerror="this.style.display='none'">
+      <img src="screen3.png" alt="Ukážka 3" onload="document.getElementById('gallery-sec').style.display='block'" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <!-- OVLÁDANIE -->
+  <h2 class="sec-title">Ovládanie a klávesové skratky</h2>
+  <div class="controls-box">
+    <div class="controls-grid">
+      <div><span class="key">Ľavé tlačidlo / Dotyk</span> Výber a ťah figúrky</div>
+      <div><span class="key">Pravé tlačidlo / Ťah</span> Otáčanie kamery</div>
+      <div><span class="key">Koliesko myši</span> Priblíženie / oddialenie</div>
+      <div><span class="key">T</span> Zobraziť najlepší ťah (Tip)</div>
+      <div><span class="key">U</span> Vrátiť posledný ťah späť</div>
+      <div><span class="key">F</span> Otočiť pohľad šachovnice</div>
+      <div><span class="key">M</span> Zapnúť / vypnúť zvuky</div>
+      <div><span class="key">F11</span> Celá obrazovka / okno</div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Original MojSach – created by MatthewStudios</strong>
+  </footer>
+
+</div>
+
+<script>
+  const winId     = '1-3VQsIUvbscy4SnVdWMr2qPpytaHxnqY';
+  const macId     = '15-YSIsrb5OGUTPh0dBLKmGivtzkvWYdE';
+  const linuxId   = '19rDQ1V6uH9trEIA9qoPZv4QoaU6H5gso';
+  const androidId = '1AmEjkWXzMHjHFfVt0M9R4J8gPxGMFNrB';
+
+  const gHost = 'drive.' + 'google.com';
+  const gPath = '/' + 'uc?export=download&id=';
+  const pHost = 'playcanv.' + 'as';
+  const pPath = '/' + 'b/9008dff2';
+
+  document.getElementById('dl-win').href     = 'https://' + gHost + gPath + winId;
+  document.getElementById('dl-mac').href     = 'https://' + gHost + gPath + macId;
+  document.getElementById('dl-linux').href   = 'https://' + gHost + gPath + linuxId;
+  document.getElementById('dl-android').href = 'https://' + gHost + gPath + androidId;
+  document.getElementById('dl-ios').href     = 'https://' + pHost + pPath;
+</script>
+
+</body>
+</html>
+
