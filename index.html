@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MojSach 3D – Šach proti Stockfishu | MatthewStudios</title>
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://googleapis.com">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
@@ -66,7 +67,38 @@
     max-width: 680px;
     margin: 0 auto;
   }
-
+ 
+.brand-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+  background: rgba(22, 27, 41, 0.85);
+  border: 1px solid rgba(217, 164, 65, 0.35);
+  border-radius: 14px;
+}
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #d9a441;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f5c25b;
+  letter-spacing: 1px;
+}
+.brand-sub {
+  font-size: 12px;
+  color: #9ba5c0;
+}
+ 
   /* ČERVENÁ SEKCIA: MOŽNÉ PROBLÉMY */
   .problems-box {
     background: rgba(58, 12, 18, 0.85);
@@ -257,6 +289,15 @@
 <body>
 
 <div class="wrap">
+<div class="brand-bar">
+  <img src="logo.png" alt="MojSach Logo" class="brand-logo"
+       onerror="this.style.display='none'; document.getElementById('fallback-chess-logo').style.display='flex';">
+  <div id="fallback-chess-logo" class="brand-logo" style="display:none; align-items:center; justify-content:center; background:#10131f; font-size:26px;">♟️</div>
+  <div>
+    <div class="brand-name">MojSach 3D</div>
+    <div class="brand-sub">MatthewStudios • Šachový engine Stockfish</div>
+  </div>
+</div>
 
   <!-- HERO BANNER (automaticky zobrazí banner.png, ak ho nahráš do repozitára) -->
   <header class="hero" id="hero-box">
